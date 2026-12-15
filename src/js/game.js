@@ -36,12 +36,15 @@ function createGame() {
       nextDir: null,
       speed: PACMAN_SPEED,
     },
-    ghosts: GHOST_STARTS.map( ( g ) => ( {
+    ghosts: GHOST_STARTS.map( ( g, i ) => ( {
       x: g.x,
       y: g.y,
       dir: 'up',
       speed: GHOST_SPEED,
       kind: g.kind,
+      name: g.name,
+      color: g.color,
+      releaseIn: i * 120,
     } ) ),
   };
 }
@@ -168,6 +171,9 @@ function resetPositions( game ) {
     g.x = GHOST_STARTS[ i ].x;
     g.y = GHOST_STARTS[ i ].y;
     g.dir = 'up';
+    g.name = GHOST_STARTS[ i ].name;
+    g.color = GHOST_STARTS[ i ].color;
+    g.releaseIn = i * 120;
   } );
 }
 
