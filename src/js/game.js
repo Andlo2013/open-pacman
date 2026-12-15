@@ -144,21 +144,26 @@ function decideGhost( game, g ) {
   }
 }
 
-function moveGhost( game, g ) {
+function moveGhost( game, ghost ) {
+  if ( ghost.releaseIn > 0 ) {
+    ghost.releaseIn--;
+    return;
+  }
+
   const grid = game.grid;
   const width = grid[ 0 ].length;
 
-  if ( aligned( g.x ) && aligned( g.y ) ) {
-    g.x = Math.round( g.x );
-    g.y = Math.round( g.y );
-    decideGhost( game, g );
-    if ( !canMove( grid, g.x, g.y, g.dir, 'ghost' ) ) return;
+  if ( aligned( ghost.x ) && aligned( ghost.y ) ) {
+    ghost.x = Math.round( ghost.x );
+    ghost.y = Math.round( ghost.y );
+    decideGhost( game, ghost );
+    if ( !canMove( grid, ghost.x, ghost.y, ghost.dir, 'ghost' ) ) return;
   }
 
-  const d = DIRS[ g.dir ];
-  g.x += d.x * g.speed;
-  g.y += d.y * g.speed;
-  wrapTunnel( g, width );
+  const d = DIRS[ ghost.dir ];
+  ghost.x += d.x * ghost.speed;
+  ghost.y += d.y * ghost.speed;
+  wrapTunnel( ghost, width );
 }
 
 function resetPositions( game ) {
