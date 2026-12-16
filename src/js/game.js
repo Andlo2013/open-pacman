@@ -45,6 +45,8 @@ function createGame() {
       name: ghost.name,
       color: ghost.color,
       releaseIn: interval * 120,
+      spawnX: ghost.x,
+      inPen: true,
     } ) ),
   };
 }
@@ -143,6 +145,25 @@ function decideGhost( game, g ) {
   // Sin salida (callejon): permitir el giro de 180.
   const choices = options.length ? options : [ OPPOSITE[ g.dir ] ];
 
+  if ( g.inPen ) {
+    const exitX = g.spawnX <= 13 ? 13 : 14;
+    const target = { x: exitX, y: 11 };
+    let best = choices[ 0 ];
+    let bestDist = Infinity;
+    for ( const dir of choices ) {
+      const d = DIRS[ dir ];
+      const nx = g.x + d.x;
+      const ny = g.y + d.y;
+      const dist = Math.abs( nx - target.x ) + Math.abs( ny - target.y );
+      if ( dist < bestDist ) {
+        bestDist = dist;
+        best = dir;
+      }
+    }
+    g.dir = best;
+    return;
+  }
+
   if ( g.kind === 'random' ) {
     g.dir = choices[ Math.floor( Math.random() * choices.length ) ];
     return;
@@ -176,6 +197,9 @@ function moveGhost( game, ghost ) {
   if ( aligned( ghost.x ) && aligned( ghost.y ) ) {
     ghost.x = Math.round( ghost.x );
     ghost.y = Math.round( ghost.y );
+    if ( ghost.inPen && ghost.y <= 11 ) {
+      ghost.inPen = false;
+    }
     decideGhost( game, ghost );
     if ( !canMove( grid, ghost.x, ghost.y, ghost.dir, 'ghost' ) ) return;
   }
@@ -199,6 +223,8 @@ function resetPositions( game ) {
     g.name = GHOST_STARTS[ i ].name;
     g.color = GHOST_STARTS[ i ].color;
     g.releaseIn = i * 120;
+    g.spawnX = GHOST_STARTS[ i ].x;
+    g.inPen = true;
   } );
 }
 
