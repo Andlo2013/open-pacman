@@ -45,6 +45,8 @@ function createGame() {
       name: ghost.name,
       color: ghost.color,
       releaseIn: interval * 120,
+      spawnX: ghost.x,
+      inPen: true,
     } ) ),
   };
 }

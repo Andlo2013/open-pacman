@@ -1,6 +1,6 @@
 # SPEC 02 — Salida correcta de fantasmas del pen
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-15
 > **Objective:** Hacer que los fantasmas salgan del pen por la puerta al ser liberados, en lugar de quedar atrapados dentro.
@@ -87,11 +87,11 @@ Convenciones:
 
 ## Riesgos
 
-| Riesgo | Mitigación |
-| --- | --- |
+| Riesgo                                                                                | Mitigación                                                                                                                                              |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | El target de salida deja un empate de direcciones y el fantasma oscila dentro del pen | Usar la misma regla existente (no retroceder + Manhattan al objetivo de salida) y verificar manualmente los 4 fantasmas desde sus posiciones iniciales. |
-| La condición `y <= 11` se evalúa en mal momento y corta la salida antes de tiempo | Evaluarla solo cuando el fantasma está alineado a celda (después del snap), igual que el resto de decisiones. |
-| Blinky vuelve a quedar atrapado por tener `releaseIn: 0` | Tratar `releaseIn === 0 && inPen === true` como estado de salida activo en el primer frame. |
+| La condición `y <= 11` se evalúa en mal momento y corta la salida antes de tiempo     | Evaluarla solo cuando el fantasma está alineado a celda (después del snap), igual que el resto de decisiones.                                           |
+| Blinky vuelve a quedar atrapado por tener `releaseIn: 0`                              | Tratar `releaseIn === 0 && inPen === true` como estado de salida activo en el primer frame.                                                             |
 
 ## Qué **no** entra en esta spec
 
