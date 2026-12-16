@@ -28,6 +28,7 @@ function createGame() {
     score: 0,
     lives: 3,
     dotsRemaining: dots,
+    frightenTimer: 0,
     grid,
     pacman: {
       x: PACMAN_START.x,
@@ -109,6 +110,10 @@ function movePacman( game ) {
       grid[ p.y ][ p.x ] = 0;
       game.score += 50;
       game.dotsRemaining--;
+      game.frightenTimer = 900;
+      game.ghosts.forEach( ( g ) => {
+        if ( !g.inPen ) g.dir = OPPOSITE[ g.dir ];
+      } );
     }
     // Si no puede seguir, se detiene en la celda.
     if ( !canMove( grid, p.x, p.y, p.dir, 'pacman' ) ) return;
