@@ -1,6 +1,6 @@
 # SPEC 04 — Fantasmas asustados al comer power pellet
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 02, SPEC 03
 > **Date:** 2026-12-15
 > **Objective:** Hacer que al comer un power pellet Pac-Man pueda comerse a los fantasmas durante 15 segundos, mientras estos huyen y cambian de apariencia.
@@ -92,12 +92,12 @@ Convenciones:
 
 ## Riesgos
 
-| Riesgo | Mitigación |
-| --- | --- |
-| La colisión come un fantasma que está en el pen o justo reapareciendo | Condicionar comer fantasma a `frightenTimer > 0 && !g.inPen`; al comerlo se fuerza `inPen = true` y `releaseIn = 300`. |
-| El parpadeo depende del frame global y se ve irregular | Usar un toggle determinista basado en `frame`/timer (por ejemplo `Math.floor(frame / 10) % 2`) en `render.js`. |
+| Riesgo                                                                              | Mitigación                                                                                                                                                              |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La colisión come un fantasma que está en el pen o justo reapareciendo               | Condicionar comer fantasma a `frightenTimer > 0 && !g.inPen`; al comerlo se fuerza `inPen = true` y `releaseIn = 300`.                                                  |
+| El parpadeo depende del frame global y se ve irregular                              | Usar un toggle determinista basado en `frame`/timer (por ejemplo `Math.floor(frame / 10) % 2`) en `render.js`.                                                          |
 | Invertir dirección al activar asustado deja una dirección inválida en un caso borde | Aplicar inversión solo si la dirección opuesta es válida o dejar que la próxima decisión en celda alineada corrija; validar manualmente en pasillos y cerca de paredes. |
-| El reset por pérdida de vida deja `frightenTimer` activo | Limpiar `frightenTimer = 0` en `resetPositions()`/flujo de vida perdida y verificar con prueba manual. |
+| El reset por pérdida de vida deja `frightenTimer` activo                            | Limpiar `frightenTimer = 0` en `resetPositions()`/flujo de vida perdida y verificar con prueba manual.                                                                  |
 
 ## Qué **no** entra en esta spec
 
