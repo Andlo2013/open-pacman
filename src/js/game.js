@@ -197,6 +197,9 @@ function moveGhost( game, ghost ) {
   if ( aligned( ghost.x ) && aligned( ghost.y ) ) {
     ghost.x = Math.round( ghost.x );
     ghost.y = Math.round( ghost.y );
+    if ( ghost.inPen && ghost.y <= 11 ) {
+      ghost.inPen = false;
+    }
     decideGhost( game, ghost );
     if ( !canMove( grid, ghost.x, ghost.y, ghost.dir, 'ghost' ) ) return;
   }
