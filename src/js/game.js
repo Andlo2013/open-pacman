@@ -201,6 +201,8 @@ function resetPositions( game ) {
     g.name = GHOST_STARTS[ i ].name;
     g.color = GHOST_STARTS[ i ].color;
     g.releaseIn = i * 120;
+    g.spawnX = GHOST_STARTS[ i ].x;
+    g.inPen = true;
   } );
 }
 
