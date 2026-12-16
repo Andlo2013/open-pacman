@@ -105,7 +105,7 @@ function drawPacman( ctx, p, frame ) {
   ctx.fill();
 }
 
-function drawGhost( ctx, g, color ) {
+function drawGhost( ctx, g, color, frightenTimer, frame ) {
   const { cx, cy } = cellCenter( g.x, g.y );
   const r = TILE / 2 - 1;
   const top = cy - r;
@@ -113,7 +113,14 @@ function drawGhost( ctx, g, color ) {
   const left = cx - r;
   const right = cx + r;
 
-  ctx.fillStyle = color;
+  let bodyColor = color;
+  if ( frightenTimer > 0 && !g.inPen ) {
+    bodyColor = ( frightenTimer <= 120 && Math.floor( frame / 10 ) % 2 === 0 )
+      ? '#ffffff'
+      : '#2121de';
+  }
+
+  ctx.fillStyle = bodyColor;
   ctx.beginPath();
   ctx.arc( cx, cy - 1, r, Math.PI, 0, false ); // cabeza
   ctx.lineTo( right, bottom );
@@ -163,7 +170,7 @@ function draw( ctx, game, frame ) {
   drawDoor( ctx, grid );
   drawDots( ctx, grid );
   drawPacman( ctx, game.pacman, frame );
-  game.ghosts.forEach( ( g ) => drawGhost( ctx, g, g.color || '#ff0000' ) );
+  game.ghosts.forEach( ( g ) => drawGhost( ctx, g, g.color || '#ff0000', game.frightenTimer, frame ) );
   drawHUD( ctx, game, W );
 }
 
