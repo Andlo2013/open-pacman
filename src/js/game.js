@@ -28,6 +28,7 @@ function createGame() {
     score: 0,
     lives: 3,
     dotsRemaining: dots,
+    frightenTimer: 0,
     grid,
     pacman: {
       x: PACMAN_START.x,
@@ -109,6 +110,10 @@ function movePacman( game ) {
       grid[ p.y ][ p.x ] = 0;
       game.score += 50;
       game.dotsRemaining--;
+      game.frightenTimer = 900;
+      game.ghosts.forEach( ( g ) => {
+        if ( !g.inPen ) g.dir = OPPOSITE[ g.dir ];
+      } );
     }
     // Si no puede seguir, se detiene en la celda.
     if ( !canMove( grid, p.x, p.y, p.dir, 'pacman' ) ) return;
@@ -169,6 +174,25 @@ function decideGhost( game, g ) {
     return;
   }
 
+  if ( game.frightenTimer > 0 ) {
+    const px = Math.round( game.pacman.x );
+    const py = Math.round( game.pacman.y );
+    let best = choices[ 0 ];
+    let bestDist = -Infinity;
+    for ( const dir of choices ) {
+      const d = DIRS[ dir ];
+      const nx = g.x + d.x;
+      const ny = g.y + d.y;
+      const dist = Math.abs( nx - px ) + Math.abs( ny - py );
+      if ( dist > bestDist ) {
+        bestDist = dist;
+        best = dir;
+      }
+    }
+    g.dir = best;
+    return;
+  }
+
   if ( g.kind === 'random' ) {
     g.dir = choices[ Math.floor( Math.random() * choices.length ) ];
     return;
@@ -221,6 +245,7 @@ function resetPositions( game ) {
   p.y = PACMAN_START.y;
   p.dir = 'left';
   p.nextDir = null;
+  game.frightenTimer = 0;
   game.ghosts.forEach( ( g, i ) => {
     g.x = GHOST_STARTS[ i ].x;
     g.y = GHOST_STARTS[ i ].y;
@@ -239,10 +264,22 @@ function collides( a, b ) {
 
 function update( game ) {
   movePacman( game );
+  if ( game.frightenTimer > 0 ) game.frightenTimer--;
   game.ghosts.forEach( ( g ) => moveGhost( game, g ) );
 
-  for ( const g of game.ghosts ) {
+  for ( let i = 0; i < game.ghosts.length; i++ ) {
+    const g = game.ghosts[ i ];
     if ( collides( game.pacman, g ) ) {
+      if ( game.frightenTimer > 0 && !g.inPen ) {
+        game.score += 200;
+        g.x = GHOST_STARTS[ i ].x;
+        g.y = GHOST_STARTS[ i ].y;
+        g.spawnX = GHOST_STARTS[ i ].x;
+        g.dir = 'up';
+        g.inPen = true;
+        g.releaseIn = 300;
+        continue;
+      }
       game.lives--;
       if ( game.lives <= 0 ) {
         game.state = 'lost';

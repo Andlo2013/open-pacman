@@ -1,6 +1,6 @@
 # SPEC 03 — Power pellets en las cuatro esquinas
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 02
 > **Date:** 2026-12-15
 > **Objective:** Add four power pellets in the maze corners that award +50 points, render larger in a contrasting color, and count toward winning.
