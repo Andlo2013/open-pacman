@@ -244,10 +244,22 @@ function collides( a, b ) {
 
 function update( game ) {
   movePacman( game );
+  if ( game.frightenTimer > 0 ) game.frightenTimer--;
   game.ghosts.forEach( ( g ) => moveGhost( game, g ) );
 
-  for ( const g of game.ghosts ) {
+  for ( let i = 0; i < game.ghosts.length; i++ ) {
+    const g = game.ghosts[ i ];
     if ( collides( game.pacman, g ) ) {
+      if ( game.frightenTimer > 0 && !g.inPen ) {
+        game.score += 200;
+        g.x = GHOST_STARTS[ i ].x;
+        g.y = GHOST_STARTS[ i ].y;
+        g.spawnX = GHOST_STARTS[ i ].x;
+        g.dir = 'up';
+        g.inPen = true;
+        g.releaseIn = 300;
+        continue;
+      }
       game.lives--;
       if ( game.lives <= 0 ) {
         game.state = 'lost';
